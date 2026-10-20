@@ -1,0 +1,34 @@
+PPT 压缩工具 v2.0.3 玻璃版 — 第三方组件
+
+本版本保留原 v2.0.2 压缩核心，更新界面和图标。完整应用源码随包提供。
+原创界面图标和软件图标的 SVG、PNG、ICO 原稿位于源码的 assets 文件夹。
+
+Python 3.12.10：Python Software Foundation License。
+许可：Python_LICENSE.txt；https://www.python.org/downloads/source/
+
+PySide6 / Shiboken6 6.11.2、Qt：LGPL v3 / GPL 双重许可。
+许可：LGPL-3.0.txt、GPL-3.0.txt。
+源码：https://code.qt.io/cgit/pyside/pyside-setup.git/
+Qt 源码：https://code.qt.io/cgit/qt/
+快速版使用独立 Qt 动态库，位于 _internal 下。
+
+Pillow 12.3.0：HPND 等许可，见 Pillow_LICENSE.txt。
+源码：https://github.com/python-pillow/Pillow
+
+pywin32 312：许可见 pywin32 文件夹。
+源码：https://github.com/mhammond/pywin32
+
+imageio-ffmpeg 0.6.0：BSD 2-Clause。
+许可：imageio-ffmpeg-LICENSE.txt。
+源码：https://github.com/imageio/imageio-ffmpeg
+
+FFmpeg 7.1：本包使用启用 GPL/version3 的 Windows 构建。
+许可与原包构建信息：README.txt、GPL-3.0.txt。
+源码：https://github.com/FFmpeg/FFmpeg/tree/n7.1
+构建：https://github.com/GyanD/codexffmpeg
+
+PyInstaller 6.22.3：GPL v2 或更新版本，包含分发引导程序的例外。
+许可：PyInstaller_COPYING.txt。
+源码：https://github.com/pyinstaller/pyinstaller
+
+各组件的许可证适用于相应组件；打包不改变原有许可。

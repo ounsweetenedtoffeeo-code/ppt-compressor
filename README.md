@@ -1,12 +1,17 @@
 # PPT 压缩工具 · PPT Compressor
 
-Windows 桌面 PPT 压缩工具，当前源码版本 **v2.0.3**。采用 PySide6 玻璃风格界面，保留原压缩核心。
+Windows 桌面 PPT 压缩工具，当前源码版本 **v2.0.4**。采用 PySide6 玻璃风格界面，保留原压缩核心。
 
 ## 下载安装
 
-**[下载 Windows 安装包 v2.0.3](https://github.com/ounsweetenedtoffeeo-code/ppt-compressor/releases/download/v2.0.3/PPT-Compressor-v2.0.3-Setup.exe)** · [查看所有版本](https://github.com/ounsweetenedtoffeeo-code/ppt-compressor/releases)
+**[下载 Windows 安装包 v2.0.4](https://github.com/ounsweetenedtoffeeo-code/ppt-compressor/releases/download/v2.0.4/PPT-Compressor-v2.0.4-Setup.exe)** · [查看所有版本](https://github.com/ounsweetenedtoffeeo-code/ppt-compressor/releases)
 
-下载后双击 EXE，按提示安装；无需另装 Python。也可从右侧 **Releases** 进入，在 **Assets** 中选择 `PPT-Compressor-v2.0.3-Setup.exe`。`Source code` 压缩包是源码，不是安装程序。仓库为私有，下载时需要登录有访问权限的 GitHub 账号。
+下载后双击 EXE，按提示安装；无需另装 Python。也可从右侧 **Releases** 进入，在 **Assets** 中选择 `PPT-Compressor-v2.0.4-Setup.exe`。`Source code` 压缩包是源码，不是安装程序。仓库为私有，下载时需要登录有访问权限的 GitHub 账号。
+
+## 本次更新
+
+- 修复覆盖确认、错误和任务提示弹窗黑底文字不清的问题。
+- 统一浅色弹窗和中文按钮；覆盖确认默认取消，保留原有压缩功能。
 
 ## 功能
 

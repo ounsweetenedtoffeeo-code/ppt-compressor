@@ -4,7 +4,7 @@ from functools import lru_cache
 from PySide6.QtCore import Qt, QPoint, QPointF, QRectF, QSize
 from PySide6.QtGui import (QColor, QPainter, QPainterPath, QPen, QBrush, QImage,
     QPixmap, QIcon, QLinearGradient, QRadialGradient)
-from PySide6.QtWidgets import QWidget, QFrame
+from PySide6.QtWidgets import QWidget, QFrame, QMessageBox
 from PySide6.QtSvg import QSvgRenderer
 
 
@@ -14,6 +14,8 @@ ASSETS = Path(__file__).with_name("assets")
 STYLE = """
 QWidget { font-family: 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI'; font-size: 13px; color: #23334d; background: transparent; }
 QMainWindow { background: #e6effa; }
+QDialog, QMessageBox { background: #f1f6fd; color: #243b61; }
+QMessageBox QLabel { color: #243b61; background: transparent; }
 QLabel#title { color: #172a49; font-size: 27px; font-weight: 700; }
 QLabel#section { color: #213758; font-size: 14px; font-weight: 700; }
 QLabel#muted { color: #60718e; font-size: 12px; }
@@ -61,6 +63,27 @@ QToolTip { color: #2b4164; background: #f1f7ff; border: 1px solid #c5d6ee; paddi
 """
 STYLE += '\nQComboBox::down-arrow { image: url("' + (ASSETS / "chevron-down.svg").as_posix() + '"); width: 12px; height: 12px; }'
 STYLE += '\nQCheckBox::indicator:checked { image: url("' + (ASSETS / "check.svg").as_posix() + '"); }'
+
+
+def message_box(parent, title, message, icon=QMessageBox.Icon.Information, question=False):
+    """Use a readable Qt dialog rather than an unstyled native message box."""
+    box = QMessageBox(parent)
+    box.setOption(QMessageBox.Option.DontUseNativeDialog, True)
+    box.setWindowTitle(title)
+    box.setIcon(QMessageBox.Icon.Question if question else icon)
+    box.setTextFormat(Qt.TextFormat.PlainText)
+    box.setText(title)
+    box.setInformativeText(message)
+    if question:
+        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        box.button(QMessageBox.StandardButton.Yes).setText("覆盖")
+        box.button(QMessageBox.StandardButton.No).setText("取消")
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        box.setEscapeButton(QMessageBox.StandardButton.No)
+    else:
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        box.button(QMessageBox.StandardButton.Ok).setText("确定")
+    return box.exec()
 
 
 class GlassRoot(QWidget):

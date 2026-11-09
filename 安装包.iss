@@ -14,9 +14,9 @@
 [Setup]
 AppId={#AppGuid}
 AppName=PPT 压缩工具
-AppVersion=2.0.3
-VersionInfoVersion=2.0.3.0
-VersionInfoProductVersion=2.0.3.0
+AppVersion=2.0.4
+VersionInfoVersion=2.0.4.0
+VersionInfoProductVersion=2.0.4.0
 VersionInfoDescription=PPT 压缩工具安装程序
 AppPublisher=PPT Compressor
 DefaultDirName={localappdata}\Programs\PPTCompressor
@@ -28,7 +28,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir={#ReleaseDir}
-OutputBaseFilename=PPT压缩工具-v2.0.3-安装版
+OutputBaseFilename=PPT压缩工具-v2.0.4-安装版
 SetupIconFile=assets\compressor.ico
 UninstallDisplayIcon={app}\PPT-Compressor.exe
 UninstallDisplayName=PPT 压缩工具

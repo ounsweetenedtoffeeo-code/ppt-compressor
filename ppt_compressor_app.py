@@ -16,12 +16,12 @@ from PySide6.QtGui import QColor, QDesktopServices, QFont, QIcon, QImage, QLinea
 from PySide6.QtWidgets import (
     QAbstractSpinBox, QApplication, QCheckBox, QDoubleSpinBox, QFileDialog, QFrame,
     QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
-    QMessageBox, QProgressBar, QPushButton, QScrollArea, QSizePolicy, QStackedWidget,
+    QMessageBox, QProgressBar, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QToolTip,
     QVBoxLayout, QWidget,
 )
 
 from ppt_image_compressor import IMAGE_MODES, MODE_NOTES, MODES, NATIVE_MODES, VIDEO_SETTINGS, compress, default_output, mb
-from glass_theme import GlassRoot, GlassCard, STYLE as GLASS_STYLE, app_icon, line_icon, decorate_button
+from glass_theme import GlassRoot, GlassCard, STYLE as GLASS_STYLE, app_icon, line_icon, decorate_button, message_box
 from number_controls import DoubleSpinBox
 
 
@@ -668,14 +668,14 @@ class ResultPage(QWidget):
         if path.is_file():
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
         else:
-            QMessageBox.warning(self, "文件不存在", "输出文件已被移动或删除。")
+            message_box(self, "文件不存在", "输出文件已被移动或删除。", QMessageBox.Icon.Warning)
 
     def open_folder(self) -> None:
         path = Path(self.output_path)
         if path.is_file():
             subprocess.Popen(["explorer.exe", "/select,", str(path)])
         else:
-            QMessageBox.warning(self, "文件不存在", "输出文件已被移动或删除。")
+            message_box(self, "文件不存在", "输出文件已被移动或删除。", QMessageBox.Icon.Warning)
 
     def continue_image(self) -> None:
         if Path(self.output_path).is_file():
@@ -684,7 +684,7 @@ class ResultPage(QWidget):
             page.select_mode("normal")
             self.main_window.navigate("image")
         else:
-            QMessageBox.warning(self, "文件不存在", "刚生成的图片 PPT 文件已被移动或删除。")
+            message_box(self, "文件不存在", "刚生成的图片 PPT 文件已被移动或删除。", QMessageBox.Icon.Warning)
 
 
 class HelpPage(QWidget):
@@ -839,7 +839,7 @@ class MainWindow(QMainWindow):
         side.addWidget(help_nav)
         side.addSpacing(10)
         side.addWidget(label("●  本地处理 · 不上传文件", "sidebarFooter"))
-        side.addWidget(label("玻璃风格版  ·  v2.0.3", "sidebarFooter"))
+        side.addWidget(label("玻璃风格版  ·  v2.0.4", "sidebarFooter"))
         root.addWidget(sidebar)
 
         main = QVBoxLayout()
@@ -903,22 +903,20 @@ class MainWindow(QMainWindow):
 
     def start_job(self, page: WorkflowPage) -> None:
         if self.busy:
-            QMessageBox.information(self, "任务进行中", "请等待当前任务完成。")
+            message_box(self, "任务进行中", "请等待当前任务完成。")
             return
         source, output, mode, target, video = page.get_options()
         if not source or not Path(source).is_file():
-            QMessageBox.warning(self, "请选择文件", "请先选择一个存在的 PowerPoint 文件。")
+            message_box(self, "请选择文件", "请先选择一个存在的 PowerPoint 文件。", QMessageBox.Icon.Warning)
             return
         if not output or Path(output).suffix.lower() != ".pptx":
-            QMessageBox.warning(self, "输出位置无效", "请选择以 .pptx 结尾的输出文件。")
+            message_box(self, "输出位置无效", "请选择以 .pptx 结尾的输出文件。", QMessageBox.Icon.Warning)
             return
         if Path(source).resolve() == Path(output).resolve():
-            QMessageBox.warning(self, "输出位置无效", "输出文件不能覆盖原文件。")
+            message_box(self, "输出位置无效", "输出文件不能覆盖原文件。", QMessageBox.Icon.Warning)
             return
         if Path(output).exists():
-            choice = QMessageBox.question(self, "覆盖现有文件", "输出文件已经存在，是否覆盖？",
-                                          QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                                          QMessageBox.StandardButton.No)
+            choice = message_box(self, "覆盖现有文件", "输出文件已经存在，是否覆盖？", question=True)
             if choice != QMessageBox.StandardButton.Yes:
                 return
 
@@ -963,12 +961,12 @@ class MainWindow(QMainWindow):
         if self.active_page is not None:
             self.active_page.set_busy(False)
             self.active_page.status_label.setText("处理失败：" + message)
-        QMessageBox.critical(self, "处理失败", message)
+        message_box(self, "处理失败", message, QMessageBox.Icon.Critical)
 
     def closeEvent(self, event) -> None:
         if self._thread is not None and self._thread.isRunning():
             event.ignore()
-            QMessageBox.information(self, "任务进行中", "文件仍在处理中，请等待任务完成后关闭窗口。")
+            message_box(self, "任务进行中", "文件仍在处理中，请等待任务完成后关闭窗口。")
         else:
             super().closeEvent(event)
 
@@ -987,6 +985,8 @@ class MainWindow(QMainWindow):
 
 
 def configure_app(app: QApplication) -> None:
+    if hasattr(app.styleHints(), "setColorScheme"):
+        app.styleHints().setColorScheme(Qt.ColorScheme.Light)
     app.setStyle("Fusion")
     palette = QPalette()
     colors = {
@@ -1000,10 +1000,16 @@ def configure_app(app: QApplication) -> None:
         QPalette.ColorRole.Highlight: "#7696ee",
         QPalette.ColorRole.HighlightedText: "#ffffff",
         QPalette.ColorRole.PlaceholderText: "#889bb4",
+        QPalette.ColorRole.ToolTipBase: "#f1f7ff",
+        QPalette.ColorRole.ToolTipText: "#243b61",
     }
-    for role, color in colors.items():
-        palette.setColor(role, QColor(color))
+    for group in (QPalette.ColorGroup.Active, QPalette.ColorGroup.Inactive, QPalette.ColorGroup.Disabled):
+        for role, color in colors.items():
+            palette.setColor(group, role, QColor(color))
+    for role in (QPalette.ColorRole.Text, QPalette.ColorRole.ButtonText):
+        palette.setColor(QPalette.ColorGroup.Disabled, role, QColor("#8d9bb4"))
     app.setPalette(palette)
+    QToolTip.setPalette(palette)
     app.setStyleSheet(STYLE)
 
 
